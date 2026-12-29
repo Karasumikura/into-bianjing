@@ -58,6 +58,7 @@ const base = import.meta.env.BASE_URL
         >
           画作来源 · Wikimedia Commons（公共领域）↗
         </a>
+        <p>拖动长卷平移，双指缩放，点光标听讲解。点击书签即可收藏。登录后可在「我的藏阁」管理笔记和分类。</p>
         <div><RouterLink class="btn dark" to="/scroll">展开画卷 →</RouterLink></div>
       </article>
     </div>

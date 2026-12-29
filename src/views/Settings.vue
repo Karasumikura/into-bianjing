@@ -7,6 +7,14 @@ const museum = useMuseum()
   <Folio title="偏好设置">
     <div class="paper study-form">
       <label>
+        <input
+          type="checkbox"
+          :checked="museum.settings.theme === 'dark'"
+          @change="museum.setting('theme', $event.target.checked ? 'dark' : 'light')"
+        />
+        深色模式
+      </label>
+      <label>
         画卷氛围
         <select
           :value="museum.settings.atmosphere"

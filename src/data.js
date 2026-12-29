@@ -206,10 +206,10 @@ export const hotspots = [
   },
 ]
 export const routes = [
-  { id: '人物', title: '人物', sub: '骑马人、船工和歇脚的行人', icon: 'users', color: '#8b6c42' },
-  { id: '建筑', title: '建筑', sub: '村舍、虹桥和城楼', icon: 'landmark', color: '#4b7164' },
-  { id: '商业', title: '商业', sub: '码头、伞摊和街边的铺子', icon: 'store', color: '#b05b3e' },
-  { id: '交通', title: '交通', sub: '漕船与驼队', icon: 'ship', color: '#5c7b87' },
+  { id: '人物', title: '人物', sub: '骑马人、船工和歇脚的行人', icon: 'users', color: 'var(--ochre-6)' },
+  { id: '建筑', title: '建筑', sub: '村舍、虹桥和城楼', icon: 'landmark', color: 'var(--jade-49)' },
+  { id: '商业', title: '商业', sub: '码头、伞摊和街边的铺子', icon: 'store', color: 'var(--seal-17)' },
+  { id: '交通', title: '交通', sub: '漕船与驼队', icon: 'ship', color: 'var(--slate-1)' },
 ]
 export const questions = [
   {

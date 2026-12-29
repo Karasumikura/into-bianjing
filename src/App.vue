@@ -21,6 +21,11 @@ import { UserRound } from 'lucide-vue-next'
 const route = useRoute(),
   router = useRouter(),
   museum = useMuseum()
+watch(
+  () => museum.settings.theme,
+  (theme) => document.documentElement.classList.toggle('dark', theme === 'dark'),
+  { immediate: true },
+)
 const page = computed(() => route.meta.tab || route.name)
 const settingsOpen = ref(false),
   mobileMenu = ref(false),
@@ -218,6 +223,22 @@ onBeforeUnmount(() => {
           </button>
 
           <h2>体验设置</h2>
+          <div class="setting-row">
+            <span>
+              <strong>深色模式</strong>
+              <small>全站配色，保留画卷原色</small>
+            </span>
+            <button
+              class="switch"
+              :class="{ on: museum.settings.theme === 'dark' }"
+              role="switch"
+              :aria-checked="museum.settings.theme === 'dark'"
+              aria-label="深色模式"
+              @click="museum.setting('theme', museum.settings.theme === 'dark' ? 'light' : 'dark')"
+            >
+              <i></i>
+            </button>
+          </div>
 
           <div class="setting-row">
             <span>

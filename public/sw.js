@@ -1,5 +1,5 @@
 const BASE=new URL(self.registration.scope).pathname
-const CACHE='bianjing-'+BASE.replace(/\W/g,'')+'-web2.0.2'
+const CACHE='bianjing-'+BASE.replace(/\W/g,'')+'-web2.1.0'
 const local=path=>BASE+path
 const art=['overview','hero','bridge','gate','market','river','country'].map(name=>local('art/'+name+'.webp')).concat(Array.from({length:16},(_,i)=>local('art/tile-'+i+'.webp')))
 self.addEventListener('install',event=>event.waitUntil((async()=>{

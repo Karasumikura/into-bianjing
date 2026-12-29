@@ -1,0 +1,338 @@
+.tree-line,
+.tree-options,
+.chart-head,
+.chart-period {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tree-line,
+.chart-head {
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+}
+.tree-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  padding: 3px;
+}
+.tree-options {
+  flex: none;
+}
+.tree-options button {
+  padding: 5px;
+  font-size: 13px;
+}
+.category-tree .el-tree {
+  margin: var(--gap) 0;
+  background: transparent;
+  --el-tree-node-hover-bg-color: var(--wash);
+}
+.category-tree .el-tree-node__content {
+  height: auto;
+  min-height: 48px;
+  border-top: 1px solid var(--line);
+  padding-block: 7px;
+}
+.category-filter,
+.note-meta {
+  font-size: 14px;
+  color: var(--muted-ink);
+  overflow-wrap: anywhere;
+}
+.category-filter {
+  margin-block: 12px;
+}
+.folder-select {
+  padding: 10px;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+.note-page .note-body {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.note-page .note-meta {
+  max-width: 100%;
+}
+.note-page > img {
+  align-self: start;
+}
+.ledger .el-table .cell {
+  overflow-wrap: anywhere;
+}
+.more-charts {
+  margin-top: var(--gap);
+}
+.chart-head {
+  flex-wrap: wrap;
+}
+.chart-period button {
+  padding: 6px;
+  border-bottom: 1px solid transparent;
+}
+.chart-period [aria-pressed='true'] {
+  color: var(--cinnabar);
+  border-color: currentColor;
+}
+.timeline-chart,
+.by-chapter {
+  width: 100%;
+  display: block;
+}
+.timeline-chart text {
+  font: 15px var(--serif);
+  fill: var(--muted-ink);
+}
+.day-readout {
+  font: 18px var(--serif);
+  color: var(--chart);
+}
+.by-chapter {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 165px;
+  align-items: end;
+}
+.by-chapter a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  font: 14px var(--serif);
+}
+.by-chapter i {
+  width: 48%;
+  background: var(--chart);
+  transition: height 0.3s;
+}
+.by-chapter a:hover i {
+  background: var(--cinnabar);
+}
+@media (max-width: 600px) {
+  .tree-line {
+    flex-direction: column;
+    gap: 3px;
+    align-items: flex-start;
+  }
+  .tree-name {
+    max-width: 100%;
+  }
+  .folio-head > .study-actions {
+    max-width: 100% !important;
+    gap: 11px;
+    flex-wrap: wrap;
+  }
+  .by-chapter a {
+    font-size: 12px;
+  }
+  .category-tree {
+    padding-inline: 14px;
+  }
+  .ledger .ledger-foot {
+    flex-wrap: wrap;
+  }
+  .note-page .paper {
+    padding: 18px;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+  --paper: var(--night-surface);
+  --card: var(--night-panel);
+  --wash: var(--night-field);
+  --ink: var(--night-ink);
+  --green: var(--night-gold);
+  --brass: var(--night-gold);
+  --orange: var(--night-accent);
+  --muted-ink: var(--night-muted);
+  --cinnabar: var(--night-accent);
+  --line: var(--night-line);
+  --chart: var(--night-chart);
+  --el-bg-color: var(--card);
+  --el-bg-color-overlay: var(--night-field);
+  --el-fill-color-blank: var(--card);
+  --el-text-color-primary: var(--ink);
+  --el-text-color-regular: var(--ink);
+  --el-text-color-secondary: var(--muted-ink);
+  --el-color-primary: var(--night-gold);
+  --el-border-color: var(--line);
+  --el-color-primary-light-9: var(--wash);
+}
+.dark body,
+.dark .site-header,
+.dark .bottom-nav,
+.dark .mobile-dropdown {
+  background: var(--paper);
+  color: var(--ink);
+}
+.dark
+  :is(
+    .desktop-nav a,
+    .bottom-nav a,
+    .strip-more,
+    .eyebrow,
+    .text-link,
+    .story-body small,
+    .story-body h3 button,
+    .chapter-tabs button,
+    .chapter-description p,
+    .quiz-invite h2,
+    .quiz-invite p,
+    .paper p,
+    .detail-content > p,
+    .search-field input,
+    .search-field,
+    .simple-modal p,
+    .setting-row small,
+    .filter-row button,
+    .atmosphere-row button,
+    .settings-note,
+    .route-mini,
+    .explore-route,
+    .task-list button,
+    .empty-state h2,
+    .empty-state p,
+    .seal-card small,
+    .mode-selector button,
+    .colophon-link,
+    .footer button,
+    .footer-date,
+    .zoom-control,
+    .empty-state,
+    .story-body p,
+    .chapter-no,
+    .section-heading h2,
+    .chapter-caption h3
+  ) {
+  color: var(--ink);
+}
+.dark
+  :is(
+    .desktop-nav a.active,
+    .bottom-nav a.active,
+    .icon-btn:hover,
+    .story-body h3 button.saved,
+    .text-link:hover,
+    .colophon-link:hover,
+    .chapter-tabs .active,
+    .task-list svg
+  ) {
+  color: var(--night-gold);
+}
+.dark
+  :is(
+    .route-mini,
+    .explore-route,
+    .story-card,
+    .paper,
+    .seal-card,
+    .simple-modal,
+    .detail-panel,
+    .quiz-invite,
+    .quiz-option,
+    .el-table,
+    .detail-audio,
+    .zoom-control,
+    .mode-selector,
+    .close-modal,
+    .task-list button,
+    .chart-period button
+  ) {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.dark
+  :is(
+    .route-mini:hover,
+    .explore-route:hover,
+    .explore-route.active,
+    .quiz-option:hover,
+    .filter-row button.active,
+    .atmosphere-row button.active,
+    .progress-pill,
+    .mode-selector button.active,
+    .route-progress,
+    .quiz-explanation,
+    .overview-sheet,
+    .paper blockquote,
+    .setting-row .switch,
+    .chapter-arrow
+  ) {
+  background: var(--wash);
+  color: var(--night-gold);
+  border-color: var(--line);
+}
+.dark :is(.el-table, .ledger .el-table) {
+  --el-table-bg-color: var(--card);
+  --el-table-tr-bg-color: var(--card);
+  --el-table-header-bg-color: var(--wash);
+  --el-table-row-hover-bg-color: var(--wash);
+  --el-table-header-text-color: var(--muted-ink);
+  --el-table-text-color: var(--ink);
+}
+.dark .ledger .el-tabs__item.is-active,
+.dark .route-icon svg,
+.dark .explore-route > svg {
+  color: var(--night-gold) !important;
+}
+.dark .setting-row .switch.on,
+.dark .detail-audio > button,
+.dark .tour-bar {
+  background: var(--night-gold);
+  color: var(--night-surface);
+}
+.dark .detail-audio strong,
+.dark .detail-audio small,
+.dark .discovered-note {
+  color: var(--ink);
+}
+.dark .hero-buttons .btn.primary {
+  color: var(--night-surface);
+}
+.dark .quiz-option.correct {
+  background: var(--night-field);
+  border-color: var(--night-chart);
+}
+.dark .quiz-option.wrong {
+  border-color: var(--night-accent);
+}
+.dark .btn.dark,
+.dark .btn.primary:not(.hero-buttons .btn) {
+  color: var(--night-ink);
+}
+.dark .seal-card.earned .seal-art {
+  color: var(--night-surface);
+}
+.dark .chapter-tabs button,
+.dark .scroll-toolbar,
+.dark .page-top,
+.dark .chapter-tabs,
+.dark .search-field,
+.dark .setting-row {
+  border-color: var(--line);
+}
+.dark .bar b {
+  background: var(--chart);
+}
+.dark .donut {
+  background: conic-gradient(var(--chart) var(--amount), var(--wash) 0);
+}
+.dark .chapter-description h2,
+.dark .quiz-result h2,
+.dark .settings-note,
+.dark .simple-modal h2,
+.dark .detail-content h2 {
+  color: var(--ink);
+}
+.dark :is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner) {
+  background: var(--card);
+}

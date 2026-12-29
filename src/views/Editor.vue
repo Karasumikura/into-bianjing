@@ -3,6 +3,7 @@ import { ref, computed, reactive, watch } from 'vue'
 import { ElForm, ElFormItem, ElInput, ElSelect, ElOption } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
 import { useMuseum } from '../store'
+import { categoryPath } from '../library'
 import { hotspots } from '../data'
 import Missing from './Missing.vue'
 import Folio from '../components/Folio.vue'
@@ -11,13 +12,18 @@ const museum = useMuseum(),
   router = useRouter(),
   form = ref()
 const note = computed(() => museum.notes.find((n) => n.id === route.params.id))
-const fields = reactive({ title: '', story: '', body: '' })
+const fields = reactive({ title: '', story: '', body: '', category: '' })
 watch(
   () => route.fullPath,
   () => {
     const n = note.value
     const initial = hotspots.find((h) => h.id === route.query.story)?.id || ''
-    Object.assign(fields, { title: n?.title || '', story: n?.story || initial, body: n?.body || '' })
+    Object.assign(fields, {
+      title: n?.title || '',
+      story: n?.story || initial,
+      body: n?.body || '',
+      category: n?.category || museum.categories.find((c) => c.id === route.query.category)?.id || '',
+    })
     form.value?.clearValidate()
   },
   { immediate: true },
@@ -33,13 +39,23 @@ async function submit() {
   fields.body = fields.body.trim()
   if (!(await form.value.validate().catch(() => false))) return
   museum.saveNote(route.params.id, fields)
-  router.replace('/notes')
+  router.replace({
+    path: '/notes',
+    query:
+      route.query.category && route.query.category === (fields.category || 'none')
+        ? { category: route.query.category }
+        : {},
+  })
 }
 </script>
 <template>
   <Missing v-if="route.params.id && !note" message="当前昵称下没有这篇笔记" />
   <Folio v-else :title="note ? '编辑笔记' : '新建笔记'">
-    <template #actions><RouterLink to="/notes">返回笔记列表 →</RouterLink></template>
+    <template #actions>
+      <RouterLink :to="{ path: '/notes', query: route.params.id ? route.query : {} }">
+        返回笔记列表 →
+      </RouterLink>
+    </template>
     <ElForm
       class="paper"
       :model="fields"
@@ -57,6 +73,14 @@ async function submit() {
         </ElSelect>
       </ElFormItem>
 
+      <ElFormItem label="笔记分类">
+        <select aria-label="笔记分类" class="folder-select" v-model="fields.category">
+          <option value="">未分类</option>
+          <option v-for="c in museum.categories" :key="c.id" :value="c.id">
+            {{ categoryPath(museum.categories, c.id) }}
+          </option>
+        </select>
+      </ElFormItem>
       <ElFormItem label="正文" prop="body">
         <ElInput
           v-model="fields.body"

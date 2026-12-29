@@ -33,8 +33,9 @@ test('filter URL, dynamic story, favorite, guard, notes and logout', async ({ pa
   await page.locator('textarea').fill('桥的弧线也引导了视线。')
   await page.getByText('保存笔记').click()
   await page.locator('.note-title').click()
-  await expect(page.getByRole('dialog')).toContainText('引导了视线')
-  await page.keyboard.press('Escape')
+  await expect(page).toHaveURL(/notes\/[\w-]+$/)
+  await page.reload()
+  await expect(page.locator('.note-body')).toContainText('引导了视线')
   await page.getByText('删除', { exact: true }).click()
   await page.getByText('确认删除').click()
   await expect(page.locator('.note-title')).toHaveCount(0)
@@ -89,6 +90,7 @@ test('new views fit tablet and phone, invalid paths have a return link', async (
       'profile',
       'notes',
       'notes/new',
+      'notes/categories',
       'about',
       'stats',
       'search',

@@ -8,6 +8,8 @@ import Collection from './views/Collection.vue'
 import Story from './views/Story.vue'
 import Search from './views/Search.vue'
 import Stats from './views/Stats.vue'
+import Categories from './views/Categories.vue'
+import NoteDetail from './views/NoteDetail.vue'
 import Notes from './views/Notes.vue'
 import Editor from './views/Editor.vue'
 import Profile from './views/Profile.vue'
@@ -32,6 +34,8 @@ const router = createRouter({
     { path: '/search', component: Search, meta: { tab: 'explore' } },
     { path: '/stats', component: Stats, meta: { tab: 'quests' } },
     { path: '/notes', component: Notes, meta: member },
+    { path: '/notes/categories', component: Categories, meta: member },
+    { path: '/notes/:id', component: NoteDetail, meta: member },
     { path: '/notes/new', component: Editor, meta: member },
     { path: '/notes/:id/edit', component: Editor, meta: member },
     { path: '/profile', component: Profile, meta: { requiresAuth: true } },

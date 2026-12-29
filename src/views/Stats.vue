@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useMuseum } from '../store'
 import { routes, chapters } from '../data'
+import ReadingCharts from '../components/ReadingCharts.vue'
 import Folio from '../components/Folio.vue'
 const museum = useMuseum()
 const total = computed(() => museum.statsStories.length)
@@ -60,5 +61,6 @@ const bars = computed(() =>
         </RouterLink>
       </section>
     </div>
+    <ReadingCharts :stories="museum.statsStories" />
   </Folio>
 </template>

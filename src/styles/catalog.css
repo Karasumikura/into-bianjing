@@ -82,7 +82,7 @@
   max-width: none;
 }
 .hero-copy > p {
-  color: #f1ecdb;
+  color: var(--silk-34);
 }
 @media (max-width: 700px) {
   .scroll-actions {

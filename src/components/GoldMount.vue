@@ -56,12 +56,12 @@ const currents = Array.from({ length: 18 }, (_, i) => {
     <svg class="current" viewBox="0 0 1440 190" preserveAspectRatio="none">
       <defs>
         <linearGradient id="river-gilt">
-          <stop stop-color="#d9a454" />
-          <stop offset=".19" stop-color="#fae8ac" stop-opacity=".5" />
-          <stop offset=".37" stop-color="#bb8d45" />
-          <stop offset=".58" stop-color="#ffeeab" stop-opacity=".33" />
-          <stop offset=".81" stop-color="#ffdb88" />
-          <stop offset="1" stop-color="#d0a15c" />
+          <stop stop-color="var(--silk-75)" />
+          <stop offset=".19" stop-color="var(--silk-76)" stop-opacity=".5" />
+          <stop offset=".37" stop-color="var(--ochre-47)" />
+          <stop offset=".58" stop-color="var(--silk-77)" stop-opacity=".33" />
+          <stop offset=".81" stop-color="var(--silk-78)" />
+          <stop offset="1" stop-color="var(--silk-79)" />
         </linearGradient>
       </defs>
       <g fill="none" stroke="url(#river-gilt)">
@@ -84,7 +84,7 @@ const currents = Array.from({ length: 18 }, (_, i) => {
   pointer-events: none;
   z-index: 1;
   --inset-line: 16px;
-  color: #efd193;
+  color: var(--silk-80);
 }
 .motifs,
 .rule,
@@ -95,7 +95,7 @@ const currents = Array.from({ length: 18 }, (_, i) => {
 }
 .rule {
   inset: var(--inset-line);
-  border: 1px solid #edcf894f;
+  border: 1px solid var(--glaze-85);
 }
 .turn {
   width: 86px;
@@ -149,7 +149,7 @@ const currents = Array.from({ length: 18 }, (_, i) => {
   width: 100%;
   height: 30%;
   opacity: 0.6;
-  mask-image: linear-gradient(90deg, #0002 16%, black 31% 74%, #0002 87%);
+  mask-image: linear-gradient(90deg, var(--glaze-22) 16%, black 31% 74%, var(--glaze-22) 87%);
 }
 .floating-gold {
   animation: flow 18s linear infinite;

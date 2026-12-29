@@ -4,6 +4,7 @@ import { ElTable, ElTableColumn, ElPagination, ElDialog, ElInput, ElTabs, ElTabP
 import { useRoute, useRouter } from 'vue-router'
 import { useMuseum, cleanQuery, readFilters } from '../store'
 import { hotspots, routes } from '../data'
+import { categoryPath, descendants } from '../library'
 import Folio from '../components/Folio.vue'
 const museum = useMuseum(),
   router = useRouter(),
@@ -12,8 +13,12 @@ const selected = ref(null),
   deleting = ref(false)
 const stories = Object.fromEntries(hotspots.map((h) => [h.id, h]))
 const filters = computed(() => readFilters(route.query))
+const folder = computed(() => museum.categories.find((c) => c.id === route.query.category))
+const allowed = computed(() => (folder.value ? descendants(museum.categories, folder.value.id) : null))
 const results = computed(() =>
   museum.notes.filter((n) => {
+    if (allowed.value && !allowed.value.has(n.category)) return false
+    if (route.query.category === 'none' && n.category) return false
     const story = stories[n.story],
       { q, kind } = filters.value
     return (!kind || story.kind === kind) && (n.title + n.body + story.title).includes(q.trim())
@@ -30,7 +35,12 @@ const rows = computed(() => results.value.slice((page.value - 1) * size.value, p
 function update(patch) {
   router.replace({
     path: '/notes',
-    query: cleanQuery({ q: filters.value.q, kind: filters.value.kind, ...patch }),
+    query: cleanQuery({
+      q: filters.value.q,
+      kind: filters.value.kind,
+      category: route.query.category,
+      ...patch,
+    }),
   })
 }
 function openNote(n, remove = false) {
@@ -46,8 +56,14 @@ function remove() {
 <template>
   <Folio title="鉴赏笔记">
     <template #actions>
+      <RouterLink to="/notes/categories">分类管理</RouterLink>
       <RouterLink to="/settings">分页设置</RouterLink>
-      <RouterLink class="btn dark small" to="/notes/new">新建笔记 ＋</RouterLink>
+      <RouterLink
+        class="btn dark small"
+        :to="{ path: '/notes/new', query: { category: route.query.category } }"
+      >
+        新建笔记 ＋
+      </RouterLink>
     </template>
     <div class="paper ledger">
       <div class="ledger-head">
@@ -59,6 +75,10 @@ function remove() {
           placeholder="搜索标题、故事或正文"
         />
       </div>
+      <p v-if="folder || route.query.category === 'none'" class="category-filter">
+        {{ categoryPath(museum.categories, folder?.id) }}　
+        <button @click="update({ category: undefined })">清除分类 ×</button>
+      </p>
       <ElTabs
         :model-value="filters.kind || 'all'"
         @update:model-value="(kind) => update({ kind: kind === 'all' ? '' : kind })"
@@ -69,8 +89,13 @@ function remove() {
       <ElTable :data="rows" row-key="id" empty-text="暂无符合条件的笔记">
         <ElTableColumn label="标题" min-width="120">
           <template #default="{ row }">
-            <button class="note-title" @click="openNote(row)">{{ row.title }}</button>
+            <RouterLink class="note-title" :to="{ path: '/notes/' + row.id, query: route.query }">
+              {{ row.title }}
+            </RouterLink>
           </template>
+        </ElTableColumn>
+        <ElTableColumn label="分类" min-width="112" show-overflow-tooltip>
+          <template #default="{ row }">{{ categoryPath(museum.categories, row.category) }}</template>
         </ElTableColumn>
         <ElTableColumn label="画中故事" min-width="115">
           <template #default="{ row }">
@@ -80,10 +105,10 @@ function remove() {
         <ElTableColumn label="最近修改" width="130">
           <template #default="{ row }">{{ new Date(row.updated).toLocaleDateString('zh-CN') }}</template>
         </ElTableColumn>
-        <ElTableColumn label="操作" width="116" fixed="right">
+        <ElTableColumn label="操作" width="146" fixed="right">
           <template #default="{ row }">
-            <RouterLink :to="'/notes/' + row.id + '/edit'">编辑</RouterLink>
-            　
+            <RouterLink :to="{ path: '/notes/' + row.id + '/edit', query: route.query }">编辑</RouterLink>
+            <button @click="openNote(row)">预览</button>
             <button class="error" @click="openNote(row, true)">删除</button>
           </template>
         </ElTableColumn>

@@ -37,6 +37,9 @@ function move(e) {
   if (ripples.length >= 14) ripples.shift()
   ripples.push({ x, y, r: 0, life: 1 })
 }
+const paperColors = getComputedStyle(document.documentElement)
+const dust = paperColors.getPropertyValue('--dust-rgb')
+const wave = paperColors.getPropertyValue('--wave-rgb')
 function animate(time) {
   frame = requestAnimationFrame(animate)
   if (!visible || !props.enabled || time - previous < 32) return
@@ -47,7 +50,7 @@ function animate(time) {
     p.y += Math.sin(time * 0.0003 + p.phase) * 0.13
     if (p.x > width + 5) p.x = -5
     ctx.beginPath()
-    ctx.fillStyle = 'rgba(233,205,142,' + (0.1 + Math.sin(time * 0.001 + p.phase) * 0.08) + ')'
+    ctx.fillStyle = 'rgba(' + dust + ',' + (0.1 + Math.sin(time * 0.001 + p.phase) * 0.08) + ')'
     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
     ctx.fill()
   }
@@ -56,7 +59,7 @@ function animate(time) {
     p.r += 1.3
     p.life -= 0.024
     ctx.beginPath()
-    ctx.strokeStyle = 'rgba(228,202,146,' + Math.max(0, p.life) * 0.52 + ')'
+    ctx.strokeStyle = 'rgba(' + wave + ',' + Math.max(0, p.life) * 0.52 + ')'
     ctx.lineWidth = 1.1
     ctx.ellipse(p.x, p.y, p.r, p.r * 0.4, -0.15, 0, Math.PI * 2)
     ctx.stroke()
