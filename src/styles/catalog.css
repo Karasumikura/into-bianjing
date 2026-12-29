@@ -1,0 +1,117 @@
+.contents-list {
+  display: flex;
+  flex-direction: column;
+  padding-inline: var(--inset);
+  justify-content: center;
+}
+.contents-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 0;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  font: 21px var(--serif);
+}
+.contents-list small {
+  font: 14px var(--serif);
+  color: var(--muted-ink);
+}
+.contents-list a:last-child {
+  border: 0;
+}
+.contents-list a:hover,
+.story-body h3 button:hover,
+.story-body .text-link:hover {
+  color: var(--cinnabar);
+}
+.folio-head {
+  justify-content: space-between;
+}
+.criteria {
+  margin: 0 0 24px;
+  color: var(--muted-ink);
+}
+.criteria span:empty {
+  display: none;
+}
+.story-body p {
+  font-size: 13px;
+  color: var(--muted-ink);
+}
+.scroll-actions {
+  display: flex;
+  gap: 12px;
+}
+.scroll-stage.is-overview {
+  visibility: hidden;
+  position: absolute;
+  pointer-events: none;
+  height: 1px;
+  overflow: hidden;
+  inset: auto 0;
+  width: 90%;
+  margin: 0;
+}
+.overview-sheet {
+  margin: 0;
+  padding: clamp(32px, 6vw, 92px) 0 24px;
+  background: var(--wash);
+}
+.full-painting {
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+}
+.full-painting img {
+  width: 100%;
+  height: auto;
+}
+.overview-sheet figcaption {
+  text-align: center;
+  font: 14px var(--serif);
+  padding-top: 22px;
+  color: var(--muted-ink);
+}
+.hero-bottom button {
+  font-size: 13px;
+}
+.progress-pill {
+  white-space: nowrap;
+  max-width: none;
+}
+.hero-copy > p {
+  color: #f1ecdb;
+}
+@media (max-width: 700px) {
+  .scroll-actions {
+    gap: 6px;
+  }
+  .scroll-actions .btn {
+    font-size: 11px;
+    gap: 4px;
+    padding: 10px;
+  }
+  .scroll-page .page-top h1 {
+    font-size: 21px;
+  }
+  .chart-filter button {
+    padding: 7px;
+  }
+  .page-top .progress-pill {
+    padding-inline: 6px;
+  }
+  .hero-copy > p {
+    font-size: 13px;
+  }
+  .ledger .el-tabs__item {
+    padding: 0 9px;
+  }
+  .contents-list a {
+    font-size: 17px;
+  }
+  .contents-list {
+    padding-inline: 0;
+  }
+}

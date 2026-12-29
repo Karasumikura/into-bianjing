@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+<defs>
+<g id="silk" fill="none" stroke="#f6cd76" stroke-width=".6">
+<path d="M0-40 40 0 0 40-40 0Z M0-35 35 0 0 35-35 0Z"/>
+<path id="petal" d="M0 0C0-7-18-10-9-19Q-3-21 0-28Q3-21 9-19C18-10 0-7 0 0ZM0-7Q-10-11 0-21Q10-11 0-7Z"/>
+<use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(270)"/>
+<circle r="4"/><circle r="2"/>
+</g></defs><use href="#silk" x="40" y="40"/><use href="#silk"/><use href="#silk" x="80"/><use href="#silk" y="80"/><use href="#silk" x="80" y="80"/></svg>

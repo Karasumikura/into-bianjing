@@ -1,23 +1,16 @@
 {
-  "name": "into-bianjing",
-  "version": "1.0.2",
+  "name": "into-bianjing-v2",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
+    "dev": "vite",
     "build": "vite build",
-    "build:pages": "vite build --base=/into-bianjing/",
-    "preview": "vite preview --host 0.0.0.0",
-    "preview:pages": "vite preview --host 0.0.0.0 --base=/into-bianjing/",
-    "test": "playwright test",
-    "android:sync": "npm run build && cap sync android",
-    "android:open": "cap open android"
+    "preview": "vite preview",
+    "test": "playwright test"
   },
   "dependencies": {
-    "@capacitor-community/text-to-speech": "^6.1.0",
-    "@capacitor/android": "^7.6.9",
-    "@capacitor/app": "^7.1.2",
-    "@capacitor/core": "^7.6.9",
+    "element-plus": "^2.14.10",
     "gsap": "^3.14.0",
     "lucide-vue-next": "^0.468.0",
     "pinia": "^3.0.4",
@@ -25,9 +18,9 @@
     "vue-router": "^4.6.4"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.6.9",
     "@playwright/test": "^1.56.0",
     "@vitejs/plugin-vue": "^6.0.0",
+    "prettier": "^3.10.3",
     "sharp": "^0.35.5",
     "vite": "^7.0.0"
   }

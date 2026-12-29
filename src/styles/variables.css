@@ -1,0 +1,24 @@
+:root {
+  --green: #1d4439;
+  --orange: #bd6946;
+  --paper: #f7f6f1;
+  --line: #dedfd5;
+  --ink: #243a32;
+  --muted-ink: #526751;
+  --wash: #e3e9de;
+  --card: #fffef9;
+  --cinnabar: #aa462f;
+  --serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --gap: clamp(16px, 2vw, 26px);
+  --inset: clamp(20px, 3vw, 42px);
+  --radius: 4px;
+  --type: 14px;
+  --title: clamp(25px, 3vw, 36px);
+  --shadow: 0 12px 30px #203e320a;
+  --el-color-primary: var(--green);
+  --el-color-primary-light-9: var(--wash);
+  --el-text-color-primary: var(--ink);
+  --el-text-color-regular: var(--muted-ink);
+  --el-border-color: var(--line);
+  --el-color-danger: var(--cinnabar);
+}

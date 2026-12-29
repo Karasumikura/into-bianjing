@@ -1,12 +1,18 @@
 @echo off
 cd /d "%~dp0"
-where npm.cmd >nul 2>nul
+where node.exe >nul 2>nul
 if errorlevel 1 (
-  echo Please install Node.js first: https://nodejs.org
+  echo Please install Node.js 22.12 or newer from https://nodejs.org
   pause
   exit /b 1
 )
-if not exist node_modules call npm.cmd install
-start "" "http://localhost:5173"
-call npm.cmd run dev
+if not exist dist\index.html (
+  if not exist node_modules call npm.cmd ci
+  call npm.cmd run build
+  if errorlevel 1 (
+    pause
+    exit /b 1
+  )
+)
+node scripts\serve.mjs --open
 pause

@@ -4,6 +4,10 @@ test-results/
 playwright-report/
 assets-source/
 diagnostic.png
+/*预览.png
+/首页全景.png
+/平板.png
+/窄屏.png
 *.log
 .env
 .env.*

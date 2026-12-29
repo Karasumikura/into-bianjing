@@ -10,8 +10,10 @@ export function createAmbient(onState) {
     const { context, gain } = old
     if (gain && context.state === 'running') {
       gain.gain.cancelScheduledValues(context.currentTime)
-      gain.gain.setTargetAtTime(0, context.currentTime, .06)
-      setTimeout(() => { void context.close().catch(() => {}) }, 350)
+      gain.gain.setTargetAtTime(0, context.currentTime, 0.06)
+      setTimeout(() => {
+        void context.close().catch(() => {})
+      }, 350)
     } else void context.close().catch(() => {})
   }
   async function start() {
@@ -30,17 +32,27 @@ export function createAmbient(onState) {
       const samples = buffer.getChannelData(0)
       for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1
       const source = context.createBufferSource()
-      source.buffer = buffer; source.loop = true
+      source.buffer = buffer
+      source.loop = true
       const filter = context.createBiquadFilter()
-      filter.type = 'lowpass'; filter.frequency.value = 700; filter.Q.value = .4
-      const gain = context.createGain(); current.gain = gain
+      filter.type = 'lowpass'
+      filter.frequency.value = 700
+      filter.Q.value = 0.4
+      const gain = context.createGain()
+      current.gain = gain
       gain.gain.value = 0
-      gain.gain.setTargetAtTime(.12, context.currentTime, .5)
-      source.connect(filter); filter.connect(gain); gain.connect(context.destination)
-      const movement = context.createOscillator(), depth = context.createGain()
-      movement.frequency.value = .11; depth.gain.value = 160
-      movement.connect(depth); depth.connect(filter.frequency)
-      source.start(); movement.start()
+      gain.gain.setTargetAtTime(0.12, context.currentTime, 0.5)
+      source.connect(filter)
+      filter.connect(gain)
+      gain.connect(context.destination)
+      const movement = context.createOscillator(),
+        depth = context.createGain()
+      movement.frequency.value = 0.11
+      depth.gain.value = 160
+      movement.connect(depth)
+      depth.connect(filter.frequency)
+      source.start()
+      movement.start()
       context.onstatechange = () => {
         if (session === current && context.state !== 'running') stop()
       }
